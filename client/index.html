@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Certify - Bulk Certificate Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">C</span>
+            <h2>Certify</h2>
+        </div>
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <a href="#dashboard" class="nav-link active">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a href="#create" class="nav-link">
+            <span>＋</span> Create Certificates
+        </a>
+
+        <a href="#jobs" class="nav-link">
+            <span>◷</span> Generation History
+        </a>
+
+        <div class="profile">
+            <div class="profile-icon">KK</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Certificate Manager</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+
+    <main class="main-content" id="dashboard">
+
+
+        <header class="header">
+
+            <div>
+                <p class="breadcrumb">WORKSPACE / OVERVIEW</p>
+                <h1>Certificate Dashboard</h1>
+                <p class="subtitle">
+                    Create, manage and distribute certificates in bulk.
+                </p>
+            </div>
+
+            <button class="primary-button"
+                    onclick="scrollToCreate()">
+                + New Generation
+            </button>
+
+        </header>
+
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <p>Total Jobs</p>
+                <h2 id="totalJobs">0</h2>
+                <small>All generation requests</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Completed</p>
+                <h2 id="completedJobs">0</h2>
+                <small>Successfully processed</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <p>Processing</p>
+                <h2 id="processingJobs">0</h2>
+                <small>Currently running</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">!</div>
+                <p>Failed</p>
+                <h2 id="failedJobs">0</h2>
+                <small>Requires attention</small>
+            </div>
+
+        </section>
+
+
+        <section class="content-grid" id="create">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Create Certificates</h2>
+                        <p>Enter event information and upload files.</p>
+                    </div>
+
+                    <span class="tag">NEW JOB</span>
+                </div>
+
+
+                <form id="certificateForm">
+
+                    <label for="eventName">
+                        Event or Course Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="eventName"
+                        placeholder="Python Development Workshop"
+                        required
+                    >
+
+
+                    <div class="form-row">
+
+                        <div>
+                            <label for="eventDate">
+                                Completion Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="eventDate"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="organizer">
+                                Issued By
+                            </label>
+
+                            <input
+                                type="text"
+                                id="organizer"
+                                placeholder="Organization Name"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <label>Certificate Template</label>
+
+                    <div class="upload-box">
+
+                        <div class="upload-icon">▧</div>
+
+                        <h4 id="templateName">
+                            Upload Certificate Template
+                        </h4>
+
+                        <p>PNG, JPG or PDF format</p>
+
+                        <input
+                            type="file"
+                            id="templateFile"
+                            accept=".png,.jpg,.jpeg,.pdf"
+                            hidden
+                        >
+
+                        <button
+                            type="button"
+                            class="outline-button"
+                            onclick="document.getElementById('templateFile').click()">
+                            Choose Template
+                        </button>
+
+                    </div>
+
+
+                    <label>Recipient List (CSV)</label>
+
+                    <div class="upload-box">
+
+                        <div class="upload-icon">⇧</div>
+
+                        <h4 id="csvName">
+                            Upload Recipient CSV
+                        </h4>
+
+                        <p>CSV columns: name, email</p>
+
+                        <input
+                            type="file"
+                            id="csvFile"
+                            accept=".csv"
+                            hidden
+                        >
+
+                        <button
+                            type="button"
+                            class="outline-button"
+                            onclick="document.getElementById('csvFile').click()">
+                            Choose CSV File
+                        </button>
+
+                    </div>
+
+
+                    <div class="csv-example">
+                        <strong>CSV Example</strong>
+
+                        <pre>name,email
+Kavin Kumar,kavin@example.com
+Rahul Kumar,rahul@example.com</pre>
+                    </div>
+
+
+                    <p id="message"></p>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button full-button"
+                        id="generateButton">
+
+                        Generate Certificates →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel workflow-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>How It Works</h2>
+                        <p>Four simple steps to generate certificates.</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <span>1</span>
+
+                    <div>
+                        <h4>Upload Your Files</h4>
+                        <p>Upload your certificate template and recipient CSV.</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <span>2</span>
+
+                    <div>
+                        <h4>Generate Certificates</h4>
+                        <p>The backend generates personalized PDF certificates.</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <span>3</span>
+
+                    <div>
+                        <h4>Track Progress</h4>
+                        <p>Monitor the generation status and completed count.</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <span>4</span>
+
+                    <div>
+                        <h4>Download Certificates</h4>
+                        <p>Download individual certificates or a ZIP archive.</p>
+                    </div>
+                </div>
+
+
+                <div class="storage-note">
+                    <div class="cloud-icon">☁</div>
+
+                    <div>
+                        <h4>Google Cloud Storage</h4>
+                        <p>
+                            Generated PDFs and uploaded templates
+                            will be stored securely in GCS.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="panel history-panel" id="jobs">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Recent Generation Jobs</h2>
+                    <p>Review your certificate generation history.</p>
+                </div>
+
+                <button class="text-button" onclick="loadJobs()">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>JOB ID</th>
+                            <th>EVENT NAME</th>
+                            <th>CREATED</th>
+                            <th>RECIPIENTS</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="jobsTable">
+
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                No generation jobs available.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <span>Certify - Bulk Certificate Generator</span>
+            <span>Frontend Application</span>
+        </footer>
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>
